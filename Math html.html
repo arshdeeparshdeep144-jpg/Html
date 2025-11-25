@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math Titans – Power Game</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+        #powerBox {
+            font-size: 28px;
+            margin: 20px;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 22px;
+            background: #00ff88;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #00dd77;
+        }
+    </style>
+</head>
+<body>
+
+<h1>⚡ Math Titans – Power Game ⚡</h1>
+<p>Type any math expression to increase your power!</p>
+
+<h2 id="powerBox">Power: 1</h2>
+
+<input id="mathInput" placeholder="Example: (5+3)*sin(90)" />
+
+<button onclick="calculate()">Upgrade Power</button>
+
+<script>
+    let power = 1;
+
+    // Add sin, cos, tan, log, pi support
+    function replaceFunctions(expr) {
+        return expr
+            .replace(/sin/gi, 'Math.sin')
+            .replace(/cos/gi, 'Math.cos')
+            .replace(/tan/gi, 'Math.tan')
+            .replace(/log/gi, 'Math.log10')
+            .replace(/pi/gi, 'Math.PI');
+    }
+
+    function calculate() {
+        let input = document.getElementById('mathInput').value;
+
+        if (input.trim() === "") return;
+
+        try {
+            // Convert degrees to radians for trig functions
+            input = input.replace(/(\d+)\)/g, (match, num) => (num * Math.PI/180) + ")");
+
+            let final = replaceFunctions(input);
+            let result = eval(final);
+
+            if (!isFinite(result) || isNaN(result)) {
+                alert("Invalid math!");
+                return;
+            }
+
+            power += result;
+            document.getElementById("powerBox").innerHTML = "Power: " + power.toFixed(2);
+
+        } catch (e) {
+            alert("Error in expression!");
+        }
+    }
+</script>
+
+</body>
+</html>
